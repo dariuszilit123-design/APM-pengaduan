@@ -51,7 +51,7 @@
                     <div class="row">
                         <!-- /.col -->
                         <div class="col-12">
-                            <button type-"submit" class="btn btn-outline-secondary btn-block" style="border-radius: 20px;"> <li class="fa fa-sign-in-alt"></li> Sign In</a>
+                            <button type="submit" class="btn btn-outline-secondary btn-block" style="border-radius: 20px;"> <li class="fa fa-sign-in-alt"></li> Sign In</a>
                         </div>
                         <!-- /.col -->
                     </div>

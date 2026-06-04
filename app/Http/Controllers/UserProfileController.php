@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class UserProfileController extends Controller
 {
-    public function idex()
+    public function index()
     {
         return view('pages.users.profile.index');
     }
