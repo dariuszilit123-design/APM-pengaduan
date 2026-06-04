@@ -11,7 +11,7 @@ class LoginAdminController extends Controller
     {
         return view('pages.admin.loginadmin');
     }
-    // Authenication
+    // Authentication
     public function authadmin(Request $request)
     {
         $dataValidasi = $request->validate([
@@ -19,8 +19,8 @@ class LoginAdminController extends Controller
             'password'  =>'required'
         ]);
         if(Auth::attempt(['email' => $request->email, 'password'=>$request->password])){
-           $request->session()-regenerate();
-           return redirect()-intended('/dashboard');
+           $request->session()->regenerate();
+           return redirect()->intended('/dashboard');
         }else{
            return redirect('/loginadmin');
         }

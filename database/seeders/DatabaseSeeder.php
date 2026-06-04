@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
        $dataNewAdmin = [
-        'nik'          => '12345556',
+        'nik'          => '12345',
         'name'         => 'Ikhsan Afdal',
         'jeniskelamin'    => 'Laki-laki',
         'alamat'          => 'Jl. Indonesia Raya',
