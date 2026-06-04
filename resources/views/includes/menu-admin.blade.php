@@ -1,6 +1,6 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
             <!-- Brand Logo -->
-            <a href="../../index3.html" class="brand-link">
+            <a href="/index3.html" class="brand-link">
                 <img src="/dist/img/AdminLTELogo.png" alt="APM Logo" class="brand-image img-circle elevation-3"
                     style="opacity: .8">
                 <span class="brand-text font-weight-light">APM</span>
@@ -24,7 +24,7 @@
                         data-accordion="false">
                         <li class="nav-header">MASTER DATA</li>
                         <li class="nav-item">
-                            <a href="../widgets.html" class="nav-link active">
+                            <a href="/dashboard" class="nav-link {{ Request::is('dashboard*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-tachometer-alt"></i>
                                 <p>
                                     Dashboard
@@ -32,7 +32,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="masyarakat.html" class="nav-link">
+                            <a href="/masyarakat" class="nav-link {{ Request::is('masyarakat*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-users"></i>
                                 <p>
                                     Masyarakat
@@ -40,7 +40,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="pegawai.html" class="nav-link">
+                            <a href="/pegawai" class="nav-link {{ Request::is('pegawai*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-user"></i>
                                 <p>
                                     Pegawai
@@ -48,7 +48,7 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="kategori.html" class="nav-link">
+                            <a href="/kategori" class="nav-link {{ Request::is('kategori*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-book"></i>
                                 <p>
                                     Kategori Pengaduan
@@ -57,7 +57,7 @@
                         </li>
                         <li class="nav-header">LAPORAN</li>
                         <li class="nav-item">
-                            <a href="laporan-masuk.html" class="nav-link">
+                            <a href="/laporanmasuk" class="nav-link {{ Request::is('laporanmasuk*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-envelope"></i>
                                 <p>
                                     Laporan Masuk
@@ -66,7 +66,7 @@
                         </li>
                         <li class="nav-header">Report</li>
                         <li class="nav-item">
-                            <a href="generate-report.html" class="nav-link">
+                            <a href="/generatereport" class="nav-link {{ Request::is('generatereport*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-print"></i>
                                 <p>
                                     Generate Report
@@ -75,7 +75,7 @@
                         </li>
                         <li class="nav-header">Account</li>
                         <li class="nav-item">
-                            <a href="profile.html" class="nav-link">
+                            <a href="/profile" class="nav-link {{ Request::is('profile*') ? 'active' : '' }}">
                                 <i class="nav-icon fas fa-user"></i>
                                 <p>
                                     Profile

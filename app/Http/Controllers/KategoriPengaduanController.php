@@ -11,7 +11,12 @@ class KategoriPengaduanController extends Controller
      */
     public function index()
     {
-        return view('pages.admin.kategori.index');
+        return view('pages.admin.kategori.index',[
+            'title'     => 'APM | Kategori',
+            'header'       => 'Kategori',
+            'breadcrumb1'  => 'Kategori',
+            'breadcrumb2'  => 'Index'
+        ]);
     }
 
     /**
@@ -19,7 +24,13 @@ class KategoriPengaduanController extends Controller
      */
     public function create()
     {
-        return view('pages.admin.kategori.create');
+        return view('pages.admin.kategori.create',[
+            'title'     => 'APM | Kategori',
+            'header'       => 'Kategori',
+            'breadcrumb1'  => 'Kategori',
+            'breadcrumb2'  => 'Create'
+        ]
+        );
     }
 
     /**
@@ -43,7 +54,12 @@ class KategoriPengaduanController extends Controller
      */
     public function edit(string $id)
     {
-        return view('pages.admin.kategori.edit');
+        return view('pages.admin.kategori.edit', [
+            'title'     => 'APM | Kategori',
+            'header'       => 'Kategori',
+            'breadcrumb1'  => 'Kategori',
+            'breadcrumb2'  => 'Edit'
+        ]);
     }
 
     /**

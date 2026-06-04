@@ -1,6 +1,6 @@
 @extends('layout.layoutadmin')
 @section('content')
-   <div class="content-wrapper">
+   <section class="content">
             <!-- Content Header (Page header) -->
             <div class="container mt-3">
                 <div class="card">
@@ -62,5 +62,5 @@
                 </div>
             </div>
             <!-- /.content -->
-        </div>
+        </section>
 @endsection

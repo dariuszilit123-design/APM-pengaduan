@@ -11,7 +11,12 @@ class PegawaiController extends Controller
      */
     public function index()
     {
-        return view('pages.admin.pegawai.index');
+        return view('pages.admin.pegawai.index', [
+            'title'     => 'APM | Pegawai',
+            'header'       => 'Pegawai',
+            'breadcrumb1'  => 'Pegawai',
+            'breadcrumb2'  => 'Index'
+        ]);
     }
 
     /**
@@ -19,7 +24,12 @@ class PegawaiController extends Controller
      */
     public function create()
     {
-        return view('pages.admin.pegawai.create');
+        return view('pages.admin.pegawai.create', [
+            'title'     => 'APM | Pegawai',
+            'header'       => 'Pegawai',
+            'breadcrumb1'  => 'Pegawai',
+            'breadcrumb2'  => 'Create'
+        ]);
     }
 
     /**
@@ -43,7 +53,12 @@ class PegawaiController extends Controller
      */
     public function edit(string $id)
     {
-        return view('pages.admin.pegawai.edit');
+        return view('pages.admin.pegawai.edit', [
+            'title'     => 'APM | Pegawai',
+            'header'       => 'Pegawai',
+            'breadcrumb1'  => 'Pegawai',
+            'breadcrumb2'  => 'Edit'
+        ]);
     }
 
     /**
