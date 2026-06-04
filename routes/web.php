@@ -2,12 +2,14 @@
 
 use App\http\Controllers\DashboardController;
 use App\Http\Controllers\GenerateReportController;
+use App\Http\Controllers\KategoriPengaduanController;
 use App\Http\Controllers\LaporanMasukController;
 use App\Http\Controllers\LoginAdminController;
 use App\http\Controllers\MasyarakatController;
 use App\http\Controllers\PegawaiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserPengaduankuController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -37,3 +39,6 @@ Route::get('/loginadmin', [LoginAdminController::class, 'index']);
 
 Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileuser', [UserProfileController::class, 'index']);
+
+// Authentication Admin
+Route::post('/authadmin',[LoginAdminController::class, 'authadmin']);
