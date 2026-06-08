@@ -1,6 +1,6 @@
 <?php
 
-use App\http\Controllers\DashboardController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GenerateReportController;
 use App\Http\Controllers\KategoriPengaduanController;
 use App\Http\Controllers\LaporanMasukController;
@@ -42,3 +42,4 @@ Route::get('/profileuser', [UserProfileController::class, 'index']);
 
 // Authentication Admin
 Route::post('/authadmin',[LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan',[LaporanMasukController::class, 'getDataLaporan']);

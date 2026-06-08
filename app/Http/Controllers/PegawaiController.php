@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PegawaiController extends Controller
@@ -15,7 +16,9 @@ class PegawaiController extends Controller
             'title'     => 'APM | Pegawai',
             'header'       => 'Pegawai',
             'breadcrumb1'  => 'Pegawai',
-            'breadcrumb2'  => 'Index'
+            'breadcrumb2'  => 'Index',
+            'dataPegawai' => User::whereIn('role', ['Admin', 'Petugas'])->get()
+
         ]);
     }
 
@@ -37,7 +40,28 @@ class PegawaiController extends Controller
      */
     public function store(Request $request)
     {
-        //
+         $request->validate([
+            'textNik'            => 'required|unique:users,nik',
+            'textNama'           => 'required',
+            'selectJenisKelamin' => 'required',
+            'textNoTelepon'      => 'required',
+            'textAlamat'         => 'required',
+            'textEmail'          => 'required|unique:users,email',
+            'textPassword'       => 'required',
+            'selectJabatan'      => 'required' 
+        ]);
+         $dataSimpanPegawai = [
+             'nik'          => $request->textNik,
+            'name'         => $request->textNama,
+            'jeniskelamin' => $request->selectJenisKelamin,
+            'notelepon'    => $request->textNoTelepon,
+            'alamat'       => $request->textAlamat,
+            'email'        => $request->textEmail,
+            'password'     => bcrypt($request->textPassword),
+            'role'         => ($request->selectJabatan),
+        ];
+         User::create($dataSimpanPegawai);
+        return redirect('/pegawai');
     }
 
     /**
@@ -57,17 +81,64 @@ class PegawaiController extends Controller
             'title'     => 'APM | Pegawai',
             'header'       => 'Pegawai',
             'breadcrumb1'  => 'Pegawai',
-            'breadcrumb2'  => 'Edit'
+            'breadcrumb2'  => 'Edit',
+            'dataPegawai'   => User::where('id', $id)->first()
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+public function update(Request $request, string $id)
+{
+    $request->validate([
+        'textNik'             => 'required',
+        'textNama'            => 'required',
+        'selectJenisKelamin'  => 'required',
+        'textNoTelepon'       => 'required',
+        'textAlamat'          => 'required',
+        'textEmail'           => 'required',
+        'selectJabatan'       => 'required'
+    ]);
+
+    $dataSimpanPegawai = [
+        'nik'           => $request->textNik,
+        'name'          => $request->textNama,
+        'jeniskelamin'  => $request->selectJenisKelamin,
+        'notelepon'     => $request->textNoTelepon,
+        'alamat'        => $request->textAlamat,
+        'email'         => $request->textEmail,
+        'role'          => $request->selectJabatan,
+    ];
+
+    // cek password baru
+    if ($request->textPassword != null) {
+
+        // cek confirm password
+        if ($request->textPassword != $request->textNewPassword) {
+
+            return back()->with(
+                'error',
+                'Confirm Password Tidak Sama'
+            );
+        }
+
+        // update password
+        $dataSimpanPegawai['password'] =
+            bcrypt($request->textPassword);
     }
+
+    User::where('id', $id)
+        ->update($dataSimpanPegawai);
+
+    return redirect('/pegawai')
+        ->with(
+            'success',
+            'Data Pegawai Berhasil Diupdate'
+        );
+}
+
+    
 
     /**
      * Remove the specified resource from storage.

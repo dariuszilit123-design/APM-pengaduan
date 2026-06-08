@@ -53,7 +53,7 @@
                                         <div class="form form-group">
                                             <label for="textAlamat">Alamat</label>
                                             <textarea name="textAlamat" id="textAlamat" cols="30" rows="1"
-                                                class="form form-control">"{{ old('textAlamat') }}"</textarea>
+                                                class="form form-control">{{ old('textAlamat') }}</textarea>
                                                  @error('textAlamat')
                                                 <samall class="text-danger">{{ $message }}</small>
                                                 @enderror

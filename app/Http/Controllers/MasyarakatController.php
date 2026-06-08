@@ -57,7 +57,7 @@ class MasyarakatController extends Controller
             'alamat'       => $request->textAlamat,
             'email'       => $request->textEmail,
             'password'       => bcrypt($request->textPassword),
-            'role'          => 'masyarakat'
+            'role'          => 'Masyarakat'
         ];
         User::create($dataSimpanMasyarakat);
         return redirect('/masyarakat');
@@ -79,7 +79,8 @@ class MasyarakatController extends Controller
             'title'     => 'APM | Masyarakat',
             'header'       => 'Masyarakat',
             'breadcrumb1'  => 'Masyarakat',
-            'breadcrumb2'  => 'Edit'
+            'breadcrumb2'  => 'Edit',
+            'dataMasyarakat' => User::where('id', $id)->first()
         ]);
     }
 
@@ -88,7 +89,27 @@ class MasyarakatController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+         $request->validate([
+            'textNik'       => 'required',
+            'textNama'      => 'required',
+            'selectJenisKelamin'        => 'required',
+            'textNoTelepon' => 'required',
+            'textAlamat'    => 'required',
+            'textEmail'     => 'required',
+            'textPassword'  => 'required'
+        ]);
+        $dataSimpanMasyarakat = [
+            'nik'       => $request->textNik,
+            'name'      => $request->textNama,
+            'jeniskelamin'       => $request->selectJenisKelamin,
+            'notelepon'       => $request->textNoTelepon,
+            'alamat'       => $request->textAlamat,
+            'email'       => $request->textEmail,
+            'password'       => bcrypt($request->textPassword),
+            'role'          => 'Masyarakat'
+        ];
+        User::where('id', $id)->update($dataSimpanMasyarakat);
+        return redirect('/masyarakat');
     }
 
     /**

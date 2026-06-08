@@ -12,6 +12,9 @@
                             </div>
                             <!-- /.card-header -->
                             <div class="card-body">
+                                <form action="/pegawai/{{ $dataPegawai->id }}" method="POST">
+                                    @csrf
+                                    @method('PUT')
                                 <div class="row">
                                     <div class="col-12 col-sm-12">
                                         <div class="card-tabs">
@@ -40,34 +43,34 @@
                                                                 <label for="textNik">NIK</label>
                                                                 <input type="text" name="textNik" id="textNik"
                                                                     class="form form-control"
-                                                                    placeholder="Contoh : 320717XXXXXXX">
+                                                                    placeholder="Contoh : 320717XXXXXXX" value="{{ $dataPegawai->nik }}">
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textNama">Nama</label>
                                                                 <input type="text" name="textNama" id="textNama"
                                                                     class="form form-control"
-                                                                    placeholder="Nama Lengkap">
+                                                                    placeholder="Nama Lengkap" value="{{ $dataPegawai->name }}">
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="selectJenisKelamin">Jenis Kelamin</label>
                                                                 <select name="selectJenisKelamin"
                                                                     id="selectJenisKelamin" class="form form-control">
                                                                     <option value="">-- Pilih Jenis Kelamin --</option>
-                                                                    <option value="Laki-laki">Laki-laki</option>
-                                                                    <option value="Perempuan">Perempuan</option>
+                                                                    <option value="Laki-laki" {{ $dataPegawai->jeniskelamin == 'Laki-laki' ? 'selected':'' }}>Laki-laki</option>
+                                                                    <option value="Perempuan" {{ $dataPegawai->jeniskelamin == 'Perempuan' ? 'selected':'' }}>Perempuan</option>
                                                                 </select>
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textNoTelepon">No Telepon</label>
                                                                 <input type="text" class="form form-control"
-                                                                    id="textNoTelepon" placeholder="contoh : +627788788787">
+                                                                    id="textNoTelepon" placeholder="contoh : +627788788787" name="textNoTelepon"  value="{{ $dataPegawai->notelepon }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6 col-sm-12">
                                                             <div class="form form-group">
                                                                 <label for="textAlamat">Alamat</label>
                                                                 <textarea name="textAlamat" id="textAlamat" cols="30"
-                                                                    rows="1" class="form form-control" placeholder="Alamat Lengkap"></textarea>
+                                                                    rows="1" class="form form-control" placeholder="Alamat Lengkap">{{ $dataPegawai->alamat }}</textarea>
                                                             </div>
 
                                                             <div class="form form-group">
@@ -75,21 +78,21 @@
                                                                 <select name="selectJabatan" id="selectJabatan"
                                                                     class="form form-control">
                                                                     <option value="">-- Pilih Jabatan --</option>
-                                                                    <option value="Admin">Admin</option>
-                                                                    <option value="Petugas">Petugas</option>
+                                                                    <option value="Admin" {{ $dataPegawai->role == 'Admin' ? 'selected':'' }}>Admin</option>
+                                                                    <option value="Petugas" {{ $dataPegawai->role == 'petugas' ? 'selected':'' }}>Petugas</option>
                                                                 </select>
                                                             </div>
                                                             <div class="form form-group">
                                                                 <label for="textEmail">Email</label>
                                                                 <input type="email" name="textEmail"
-                                                                    class="form form-control" id="textEmail" placeholder="contoh : apm@gmail.com">
+                                                                    class="form form-control" id="textEmail" placeholder="contoh : apm@gmail.com"  value="{{ $dataPegawai->email }}">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12 col-sm-12">
-                                                            <a href="pegawai.html"
+                                                            <button type="submit"
                                                                 class="btn btn-success btn-md">
                                                                 <li class="fa fa-save"></li> Simpan
-                                                            </a href="/masyarakat.html">
+                                                        </button>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane fade" id="custom-tabs-three-profile"
@@ -106,10 +109,10 @@
                                                                     class="form form-control" id="textNewPassword">
                                                             </div>
                                                             <div class="form form-group">
-                                                                <a href="pegawai.html" class="btn btn-success btn-md"><li class="fa fa-save"></li> Ubah Password</a>
+                                                                <button type="submit" class="btn btn-success btn-md"><li class="fa fa-save"></li> Ubah Password</button>
                                                             </div>
                                                         </div>
-
+                                                        </form>
                                                     </div>
                                                 </div>
                                             </div>

@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class KategoriPengaduan extends Model
 {
-    protected $filable = [
-        'namakategori', 'deskripsi'
+   protected $table = 'kategoripengaduan';
+
+    protected $fillable = [
+        'namakategori',
+        'deskripsi'
     ];
-    protected $table = 'kategoripengaduan';
     // Relasi ke tabel pengaduan
     public function pengaduan()
     {

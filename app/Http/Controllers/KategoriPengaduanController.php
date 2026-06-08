@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriPengaduan;
 use Illuminate\Http\Request;
 
 class KategoriPengaduanController extends Controller
@@ -11,11 +12,13 @@ class KategoriPengaduanController extends Controller
      */
     public function index()
     {
-        return view('pages.admin.kategori.index',[
-            'title'     => 'APM | Kategori',
-            'header'       => 'Kategori',
-            'breadcrumb1'  => 'Kategori',
-            'breadcrumb2'  => 'Index'
+        return view('pages.admin.kategori.index', [
+            'title' => 'APM | Kategori',
+            'header' => 'Kategori',
+            'breadcrumb1' => 'Kategori',
+            'breadcrumb2' => 'Index',
+
+            'dataKategori' => KategoriPengaduan::get()
         ]);
     }
 
@@ -24,13 +27,12 @@ class KategoriPengaduanController extends Controller
      */
     public function create()
     {
-        return view('pages.admin.kategori.create',[
-            'title'     => 'APM | Kategori',
-            'header'       => 'Kategori',
-            'breadcrumb1'  => 'Kategori',
-            'breadcrumb2'  => 'Create'
-        ]
-        );
+        return view('pages.admin.kategori.create', [
+            'title' => 'APM | Tambah Kategori',
+            'header' => 'Kategori',
+            'breadcrumb1' => 'Kategori',
+            'breadcrumb2' => 'Create'
+        ]);
     }
 
     /**
@@ -38,15 +40,19 @@ class KategoriPengaduanController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $request->validate([
+            'textNamaKategori' => 'required|unique:kategoripengaduan,namakategori',
+            'textDeskripsi' => 'required'
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        $dataSimpanKategori = [
+            'namakategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+        ];
+
+        KategoriPengaduan::create($dataSimpanKategori);
+
+        return redirect('/kategori');
     }
 
     /**
@@ -55,10 +61,12 @@ class KategoriPengaduanController extends Controller
     public function edit(string $id)
     {
         return view('pages.admin.kategori.edit', [
-            'title'     => 'APM | Kategori',
-            'header'       => 'Kategori',
-            'breadcrumb1'  => 'Kategori',
-            'breadcrumb2'  => 'Edit'
+            'title' => 'APM | Edit Kategori',
+            'header' => 'Kategori',
+            'breadcrumb1' => 'Kategori',
+            'breadcrumb2' => 'Edit',
+
+            'dataKategori' => KategoriPengaduan::where('id', $id)->first()
         ]);
     }
 
@@ -67,7 +75,20 @@ class KategoriPengaduanController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'textNamaKategori' => 'required',
+            'textDeskripsi' => 'required'
+        ]);
+
+        $dataSimpanKategori = [
+            'namakategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi
+        ];
+
+        KategoriPengaduan::where('id', $id)
+            ->update($dataSimpanKategori);
+
+        return redirect('/kategori');
     }
 
     /**
@@ -75,6 +96,8 @@ class KategoriPengaduanController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        KategoriPengaduan::where('id', $id)->delete();
+
+        return redirect('/kategori');
     }
 }

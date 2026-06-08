@@ -23,28 +23,22 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Kekerasan</td>
-                                            <td>Deskripsi tentang jenis pengaduan kekerasan</td>
-                                            <td>
-                                                <a href="/kategori/1/edit" class="btn btn-warning btn-xs"
+                                        @foreach ($dataKategori as $kategori)
+                             <tr>
+                                <td>{{ $loop->iteration }}</td>
+
+                                <td>{{ $kategori->namakategori }}</td>
+
+                                <td>{{ $kategori->deskripsi }}</td>
+
+                                <td>
+                                                <a href="/kategori/{{ $kategori->id }}/edit" class="btn btn-warning btn-xs"
                                                     title="Edit Masyarakat">
                                                     <li class="fa fa-edit"></li>
                                                 </a>
                                             </td>
-                                        </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>Pencemaran</td>
-                                            <td>Deskripsi tentang jenis pengaduan Pencemaran Lingkungan</td>
-                                            <td>
-                                                <a href="kategori-add.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
+                             </tr>
+                                        @endforeach
                                         
                                     </tbody>
                                 </table>
